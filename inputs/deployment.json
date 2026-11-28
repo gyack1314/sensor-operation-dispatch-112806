@@ -1,0 +1,72 @@
+{
+  "upgrade": {
+    "add": "method check(Temp, LabRef) => joint needs signedTemp,labFrame",
+    "remove": []
+  },
+  "replacement": {
+    "add": "method check(Temp, Reference) => thermo2 needs signedTemp",
+    "remove": [
+      "thermo"
+    ]
+  },
+  "hosts": {
+    "cart": [
+      "labFrame"
+    ],
+    "desk": [
+      "labFrame",
+      "signedTemp"
+    ]
+  },
+  "queries": [
+    [
+      "SmartTemp",
+      "LabRef"
+    ],
+    [
+      "SmartTemp",
+      "Reference"
+    ],
+    [
+      "Digital",
+      "LabRef"
+    ],
+    [
+      "Digital",
+      "Reference"
+    ]
+  ],
+  "queued": [
+    {
+      "id": "run-t",
+      "pair": [
+        "SmartTemp",
+        "Reference"
+      ],
+      "host": "desk",
+      "oldResult": 18.4,
+      "implementation": "thermo"
+    }
+  ],
+  "implementations": {
+    "base": {
+      "offset": 0
+    },
+    "thermo": {
+      "offset": -2
+    },
+    "lab": {
+      "offset": 1
+    },
+    "joint": {
+      "offset": -3
+    },
+    "thermo2": {
+      "offset": -1
+    }
+  },
+  "replacementModes": [
+    "retain-started",
+    "remove-before-final-reading"
+  ]
+}

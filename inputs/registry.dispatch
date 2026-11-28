@@ -1,0 +1,9 @@
+trait Meter
+trait Digital : Meter
+trait Temp : Meter
+trait SmartTemp : Temp, Digital
+trait Reference
+trait LabRef : Reference
+method check(Meter, Reference) => base
+method check(Temp, Reference) => thermo needs signedTemp
+method check(Meter, LabRef) => lab needs labFrame
